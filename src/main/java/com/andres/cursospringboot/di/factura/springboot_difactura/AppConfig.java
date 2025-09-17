@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+//import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.PropertySource;
 
 import com.andres.cursospringboot.di.factura.springboot_difactura.models.Item;
@@ -20,6 +21,22 @@ public class AppConfig {
         Product p2 = new Product("Bicicleta", 9000);
         
         return Arrays.asList(new Item(p1, 2), new Item(p2, 4));
+    }
+
+    @Bean
+    //@Primary
+    List<Item> itemsInvoiceOficina(){
+        Product p1 = new Product("Monitor Asus", 500);
+        Product p2 = new Product("Teclado", 60);
+        Product p3 = new Product("Ratón", 10);
+        Product p4 = new Product("Escritorio", 600);
+        
+        return Arrays.asList(
+            new Item(p1, 4), 
+            new Item(p2, 5),
+            new Item(p3, 3),
+            new Item(p4, 10)
+            );
     }
 
 }
